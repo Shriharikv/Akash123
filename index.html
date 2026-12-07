@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akash</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <div class="logo" aria-label="Akash Quiz Home">
+        <span class="logo-mark" aria-hidden="true">A</span>
+        <span class="logo-text">Akash</span>
+      </div>
+    </header>
+
+    <main class="quiz-container">
+      <!-- Start Screen -->
+      <section id="start-screen" class="card screen active" aria-labelledby="start-heading">
+        <h1 id="start-heading" class="start-title">Akash</h1>
+        <p class="start-description">
+          Test your knowledge with 10 multiple-choice questions across science, technology, and general knowledge.
+        </p>
+
+        <div class="high-score-box" aria-live="polite">
+          <span class="high-score-label">High Score</span>
+          <span id="high-score-value" class="high-score-value">0 / 10 (0%)</span>
+        </div>
+
+        <label class="timer-toggle" for="timer-checkbox">
+          <input type="checkbox" id="timer-checkbox" checked />
+          <span>Enable 20-second timer per question</span>
+        </label>
+
+        <button id="start-btn" class="btn btn-primary" type="button">
+          Start Quiz
+        </button>
+      </section>
+
+      <!-- Quiz Screen -->
+      <section id="quiz-screen" class="card screen" aria-labelledby="question-text" hidden>
+        <div class="quiz-meta">
+          <span id="progress-text" class="progress-text" aria-live="polite">
+            Question 1 of 10
+          </span>
+          <span id="timer-display" class="timer-badge" aria-live="off">
+            20s
+          </span>
+        </div>
+
+        <div
+          class="progress-bar-track"
+          role="progressbar"
+          aria-label="Quiz progress"
+          aria-valuemin="1"
+          aria-valuemax="10"
+          aria-valuenow="1"
+          id="progress-bar-track"
+        >
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+
+        <div id="question-stage" class="question-stage">
+          <h2 id="question-text" class="question-text"></h2>
+          <div id="options-list" class="options-list" role="group" aria-label="Answer choices"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <p id="feedback-text" class="feedback-text" aria-live="polite"></p>
+          <button id="next-btn" class="btn btn-primary" type="button" hidden>
+            Next
+          </button>
+        </div>
+      </section>
+
+      <!-- Results Screen -->
+      <section id="results-screen" class="card screen" aria-labelledby="results-heading" hidden>
+        <h2 id="results-heading" class="results-title">Quiz Complete!</h2>
+
+        <div class="score-summary">
+          <p class="score-main">
+            <span id="final-score">0</span> / <span id="total-questions">10</span>
+          </p>
+          <p id="final-percentage" class="score-percentage">0%</p>
+        </div>
+
+        <p id="performance-message" class="performance-message"></p>
+        <p id="new-high-score-badge" class="new-high-score" hidden>
+          New High Score!
+        </p>
+
+        <button id="retry-btn" class="btn btn-primary" type="button">
+          Retry
+        </button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© Akash Quiz</p>
+    </footer>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
